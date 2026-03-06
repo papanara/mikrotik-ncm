@@ -1,0 +1,220 @@
+/* ==================== DIFF PAGE ==================== */
+.diff-page__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+    gap: var(--space-4);
+}
+
+.diff-page__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.diff-page__view-toggle {
+    display: flex;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.diff-page__toggle-btn {
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+}
+
+.diff-page__toggle-btn:hover {
+    color: var(--text-primary);
+}
+
+.diff-page__toggle-btn--active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+/* ==================== DIFF SECTION ==================== */
+.diff-section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--space-4);
+}
+
+.diff-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.diff-section__name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--accent-blue);
+}
+
+.diff-section__stats {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.change-stat {
+    font-family: var(--font-mono);
+    font-size: 0.786rem;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.change-stat--add {
+    background: var(--accent-green-subtle);
+    color: var(--accent-green);
+}
+
+.change-stat--remove {
+    background: var(--accent-red-subtle);
+    color: var(--accent-red);
+}
+
+.change-stat--modify {
+    background: var(--accent-yellow-subtle);
+    color: var(--accent-yellow);
+}
+
+/* ==================== SPLIT VIEW ==================== */
+.diff-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.diff-split__panel {
+    overflow-x: auto;
+}
+
+.diff-split__panel:first-child {
+    border-right: 1px solid var(--border-default);
+}
+
+.diff-split__label {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.786rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+}
+
+.diff-split__code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+/* ==================== DIFF LINES ==================== */
+.diff-line {
+    display: flex;
+    padding: 0 var(--space-3);
+    min-height: 24px;
+    align-items: center;
+    transition: background var(--transition-fast);
+}
+
+.diff-line:hover {
+    filter: brightness(1.15);
+}
+
+.diff-line--added {
+    background: var(--diff-add-bg);
+    border-left: 3px solid var(--diff-add-border);
+}
+
+.diff-line--removed {
+    background: var(--diff-remove-bg);
+    border-left: 3px solid var(--diff-remove-border);
+}
+
+.diff-line--empty {
+    background: var(--diff-empty);
+    border-left: 3px solid transparent;
+}
+
+.diff-line__prefix {
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font-weight: 600;
+    user-select: none;
+}
+
+.diff-line--added .diff-line__prefix {
+    color: var(--accent-green);
+}
+
+.diff-line--removed .diff-line__prefix {
+    color: var(--accent-red);
+}
+
+.diff-line__num {
+    width: 36px;
+    text-align: right;
+    padding-right: var(--space-3);
+    color: var(--text-tertiary);
+    user-select: none;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+}
+
+.diff-line__text {
+    flex: 1;
+    white-space: pre;
+    color: var(--text-primary);
+}
+
+.diff-line--added .diff-line__text {
+    color: var(--text-primary);
+    /* GitHub uses standard text color inside diff backgrounds */
+}
+
+.diff-line--removed .diff-line__text {
+    color: var(--text-primary);
+}
+
+/* ==================== UNIFIED VIEW ==================== */
+.diff-unified__code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .diff-page__header {
+        flex-direction: column;
+    }
+
+    .diff-split {
+        grid-template-columns: 1fr;
+    }
+
+    .diff-split__panel:first-child {
+        border-right: none;
+        border-bottom: 2px solid var(--border-default);
+    }
+}

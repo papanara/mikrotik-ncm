@@ -1,0 +1,50 @@
+.devices-page__filters {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.devices-page__search {
+    position: relative;
+    flex: 1;
+    max-width: 360px;
+}
+
+.devices-page__search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+.devices-page__search-input {
+    padding-left: 36px;
+}
+
+.devices-page__name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.devices-page__name-text {
+    font-weight: 500;
+}
+
+.devices-page__group {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.devices-page__actions {
+    display: flex;
+    gap: var(--space-1);
+    justify-content: flex-end;
+}
+
+tbody tr {
+    animation: fadeIn 0.3s ease forwards;
+    opacity: 0;
+}
