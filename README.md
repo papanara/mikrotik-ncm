@@ -1,16 +1,95 @@
-# React + Vite
+# MikroTik NCM (Network Configuration Management)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, "Git-style" configuration management and change tracking system specifically designed for MikroTik routers. This application allows you to monitor, compare, and rollback configurations with ease through a premium web interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Overview
 
-## React Compiler
+**MikroTik NCM** provides a robust way to manage router configurations by capturing periodic snapshots and performing detailed diffing (comparison) between versions. It helps network administrators track **who** changed **what**, **when**, and **where**, providing an audit trail similar to a Git repository.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Key Features
+- **🏠 Dashboard**: Quick overview of device health, recent changes, and active alerts.
+- **📡 Device Management**: List and detail views for all managed MikroTik routers.
+- **📋 Change Log**: Audit trail of every configuration change detected across the network.
+- **🔍 Diff Viewer**: Powerful side-by-side or unified view to compare configurations.
+- **⏪ Rollback Center**: One-click restoration of previous configuration states.
+- **🔔 Smart Alerts**: Notifications via Telegram, Email, or Webhook when changes occur.
+- **⚙️ Integrated Scheduler**: Customizable polling intervals for automatic backups.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠 Tech Stack
+
+### Frontend
+- **Framework**: Vite + React
+- **Styling**: Vanilla CSS (Modern CSS Variables & BEM)
+- **Icons**: Lucide React
+- **Diff Engine**: js-diff / Custom diffing logic
+- **Internationalization**: Bilingual support (ID/EN)
+
+### Backend (Planned/Phase 3)
+- **Engine**: Python (FastAPI)
+- **Database**: PostgreSQL (Snapshots & Metadata)
+- **Connection**: SSH (Paramiko) & RouterOS API
+- **Worker**: Celery + Redis for scheduled polling
+
+---
+
+## 📂 Project Structure
+
+```text
+mikrotik-ncm/
+├── frontend/             # React + Vite application
+│   ├── src/
+│   │   ├── components/   # Reusable UI components
+│   │   ├── pages/        # Main application views
+│   │   ├── theme/        # CSS variables & global styles
+│   │   └── i18n/         # Language translations (ID/EN)
+│   └── ...
+├── implementation_plan.md # Detailed technical & design documentation
+└── README.md             # This file
+```
+
+---
+
+## 🚦 Getting Started
+
+### Prerequisites
+- Node.js (v18 or later)
+- npm or yarn
+
+### Installation & Development
+1. Navigate to the frontend directory:
+   ```powershell
+   cd frontend
+   ```
+2. Install dependencies:
+   ```powershell
+   npm install
+   ```
+3. Run the development server:
+   ```powershell
+   npm run dev
+   ```
+4. Open your browser at `http://localhost:5173`.
+
+---
+
+## 📄 Documentation
+
+For a deep dive into the architecture, design tokens, and future implementation phases, please refer to the [Implementation Plan](./implementation_plan.md).
+
+---
+
+## 🎨 Design Philosophy
+
+The UI is inspired by **GitHub's Design System**, featuring:
+- **Dark & Light Mode** support.
+- **Glassmorphism** effects for a premium feel.
+- **Mobile-First** responsive layouts.
+- **Rich Micro-animations** for better user engagement.
+
+---
+
+Developed with ❤️ for MikroTik Network Administrators.
